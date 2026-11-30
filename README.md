@@ -26,22 +26,21 @@ _What problem are you solving, who is it for, and how do AI agents help? (2–5 
 ```bash
 # install uv: https://docs.astral.sh/uv/getting-started/installation/
 uv sync                   # create .venv and install dependencies
-cp .env.example .env      # add the API keys from the organizers
-uv run check_keys.py      # verify the keys work
+cp .env.example .env      # add the API key from the organizers
+uv run check_keys.py      # verify the key works
 ```
 
-### API keys
+### API key
 
-The organizers provide keys for two services. Put them in `.env`, which git ignores, so never commit it:
+The organizers provide a key for [SciLifeLab Open LLM](https://openllm.scilifelab.se/), an OpenAI-compatible API. Put it in `.env`, which git ignores, so never commit it:
 
 | Variable | What it is |
 |----------|------------|
-| `OPENAI_API_KEY` | OpenAI API key |
-| `OPENLLM_API_KEY` | API key for [SciLifeLab Open LLM](https://openllm.scilifelab.se/) (an OpenAI-compatible API) |
+| `OPENLLM_API_KEY` | Your Open LLM API key |
 | `OPENLLM_BASE_URL` | Open LLM API address. Keep the default |
 | `OPENLLM_MODEL` | Optional. The Open LLM model `check_keys.py` tests with. If empty, it uses the first available model |
 
-`check_keys.py` prints `[OK]`, `[FAIL]` or `[SKIP]` for each service. In your code, load the keys with `python-dotenv`:
+`check_keys.py` prints `[OK]` with the available models, or `[FAIL]` with the error.
 
 ## Results / demo
 
